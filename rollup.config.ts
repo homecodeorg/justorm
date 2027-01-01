@@ -7,7 +7,12 @@ import optimizeJs from 'rollup-plugin-optimize-js';
 const isProduction = !process.env.ROLLUP_WATCH && !process.env.DEVELOPMENT;
 const plugins = [
   nodeResolve(),
-  typescript({ tsconfig: './tsconfig.json', check: isProduction }),
+  typescript({
+    tsconfig: './tsconfig.json',
+    check: isProduction,
+    // The plugin's default pattern matches nothing with picomatch >= 4.0.7
+    include: ['**/*.ts'],
+  }),
 ];
 
 if (isProduction) {
