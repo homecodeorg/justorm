@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.0.4](https://github.com/homecodeorg/justorm/compare/v3.0.3...v3.0.4) (2027-01-02)
+
+
+### Bug Fixes
+
+* show updates that land in the same millisecond ([#5](https://github.com/homecodeorg/justorm/issues/5)) ([50ee7b7](https://github.com/homecodeorg/justorm/commit/50ee7b7a2a9f5d8698190e6c0a119a18ad6e12df))
+
 ### [3.0.3](https://github.com/homecodeorg/justorm/compare/v3.0.0...v3.0.3) (2026-10-20)
 
 
