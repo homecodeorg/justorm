@@ -4,10 +4,11 @@ import { useState, useEffect, useMemo } from 'preact/hooks';
 import connector, { Config, InferStoreFromConfig } from '../connector';
 import { createConnectedStore } from '../create';
 import { createStore as _createStore } from '../';
+import { nextUpdateId } from '../id';
 import type { ProxyStore } from '../proxy';
 
 function createUpdater(instance: any) {
-  return () => instance.setState({ _justorm: Date.now() });
+  return () => instance.setState({ _justorm: nextUpdateId() });
 }
 
 export function createStore<T extends Record<string, any>>(
@@ -27,9 +28,9 @@ export function createStore<T extends Record<string, any>>(
 export function useStore<
   T extends Record<string, any> = InferStoreFromConfig<Config>
 >(config: Config): T {
-  const [_, setUpdated] = useState(Date.now());
+  const [_, setUpdated] = useState(0);
   const api = useMemo(
-    () => connector(config, () => setUpdated(Date.now())),
+    () => connector(config, () => setUpdated(nextUpdateId())),
     []
   );
 
